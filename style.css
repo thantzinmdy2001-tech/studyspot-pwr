@@ -216,7 +216,7 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, #f7ead755 0%, #efdab446 48%, #56392655 100%),
+    linear-gradient(180deg, #f7ead71c 0%, #efdab418 48%, #56392632 100%),
     url("https://upload.wikimedia.org/wikipedia/commons/a/ab/Colours_of_Rynek_-_Wroc%C5%82aw_PL.jpg") center 52% / cover no-repeat,
     #e4d1be;
 }
@@ -238,10 +238,7 @@ header {
 main {
   width: min(calc(100% - 32px), 1220px);
   margin: 18px auto;
-  background: #fff9f0ed;
-  border: 1px solid #fff9f0;
-  border-radius: 18px;
-  box-shadow: 0 12px 44px #32232026;
+  background: transparent;
 }
 .notice { color: #542b22; }
 .directory-toolbar, .space, .panel { border-color: #e4d5c7; }
@@ -257,3 +254,18 @@ footer {
   main { width: calc(100% - 16px); margin-block: 9px; border-radius: 11px; }
   body::before { background-position: center, 60% 50%, center; }
 }
+
+
+/* Keep the photo visible between content surfaces. */
+#main > .notice,
+#main > h1,
+#main > h2,
+#main > .links,
+.directory-heading {
+  background: #fff9f0;
+  border-radius: 9px;
+  padding: 9px 13px;
+}
+#main > h1, #main > h2 { margin-block: 12px; }
+#main > .grid > p, #results > p { background: #fff9f0; border-radius: 9px; padding: 12px; }
+.space { box-shadow: 0 3px 14px #32232024; }
