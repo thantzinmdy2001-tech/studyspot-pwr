@@ -41,13 +41,14 @@ function explore() {
   const filters = ["All", "Library", "Study", "Cafeteria"].map(type =>
     `<button type="button" aria-pressed="${filter === type}" class="${filter === type ? "active" : ""}" onclick="filter=\'${type}\';render()">${type}</button>`
   ).join("");
-  return `<section class="hero explore-hero" aria-labelledby="explore-title">
+  return `<section class="hero explore-hero photo-hero" aria-labelledby="explore-title" style="${photoStyle()}">
     <div class="hero-copy"><p class="campus-label">Wrocław Tech · Campus services</p>
       <h1 id="explore-title">Find a study space</h1>
       <p>Search libraries, study rooms and cafeterias, or open a seat plan to see what’s free.</p>
     <dl class="availability"><div><dt>Free study seats</dt><dd>${studySeats}</dd></div>
       <div><dt>Free dining seats</dt><dd>${diningSeats}</dd></div></dl></div>
     ${readingRoomPreview()}
+    ${photoCredit()}
   </section>
   <section class="explore-directory" aria-labelledby="directory-title">
     <div class="directory-toolbar">
@@ -72,5 +73,42 @@ function change(k,s){bookings.find(b=>b.key===k).status=s;render()}function canc
 function dining(){return `<div class="row spread"><h1>Cafeteria spaces</h1><button onclick="refresh()">Refresh demo availability</button></div><p>Find a place to eat between lectures. Dining seats are walk-in only; no booking is required in this prototype.</p><p class="links">${link(refs.dining,'Official PWr dining information')}</p><div class="grid">${places.filter(p=>p.type==='Cafeteria').map(card).join('')}</div>`}
 function feedback(){return `<h1>Student feedback</h1><div class="layout"><form class="panel" onsubmit="submitReview(event)"><label>Location<select id="reviewPlace">${places.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select></label><br><label>Rating<select id="rating">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select></label><br><label>Comment<textarea id="comment" rows="4" required maxlength="500" placeholder="Tell us about noise, cleanliness or seating."></textarea></label><br><button class="primary" type="submit">Submit demo feedback</button></form><div class="panel"><h3>Recent feedback</h3>${reviews.map(r=>`<div class="feedback"><strong>${places.find(p=>p.id===r.id).name} · ${r.rating}/5</strong><p>${escapeHTML(r.comment)}</p></div>`).join('')||'<p class="muted">No feedback yet.</p>'}</div></div>`}
 function submitReview(e){e.preventDefault();reviews.unshift({id:$('#reviewPlace').value,rating:$('#rating').value,comment:$('#comment').value});render()}
-function render(){$('#nav').innerHTML=['Explore','Campus map','Library & seats','Cafeterias','My bookings','Feedback'].map(n=>`<button class="${n===page?'active':''}" onclick="go('${n}')">${n}${n==='My bookings'?' ('+bookings.filter(b=>b.status!=='Completed').length+')':''}</button>`).join('');$('#main').innerHTML='<div class="notice"><strong>Class prototype</strong> · Availability, reservations and feedback are simulated.</div>'+({'Explore':explore,'Campus map':campus,'Library & seats':bookpage,'Cafeterias':dining,'My bookings':mybook,'Feedback':feedback}[page])()+'<details class="panel" style="margin-top:22px"><summary>Project references & limitations</summary><p class="links">'+link(refs.campus,'PWr campus map')+link(refs.library,'PWr library map')+link(refs.guide,'PWr digital guide')+link(refs.dining,'PWr dining directory')+link(refs.nchu,'NCHU reservation reference')+'</p><small>Locations use public university information; capacities, example study room, seat layouts and occupancy are fictional. Map directory is schematic. Data is session-only. No real authentication, QR scanning, reservation or live campus integration.</small></details>'}
+const campusPhotos = [
+  {
+    "place": "Main Building A-1",
+    "author": "Beata Zdyb",
+    "license": "CC BY-SA 3.0 PL",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Politechnika_Wroclawska_-_budynek_glowny.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Politechnika_Wroclawska_-_budynek_glowny.jpg"
+  },
+  {
+    "place": "Building C-13",
+    "author": "Maciek Krol",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Wroc%C5%82aw_University_of_Technology%2C_C-13_building.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_University_of_Technology,_C-13_building.jpg"
+  },
+  {
+    "place": "Faculty of Architecture",
+    "author": "(GRAD)",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/24/Main_Building_of_Faculty_of_Architecture_of_Politechnika_Wroc%C5%82awska_%28Poland%2C_February_2013%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Main_Building_of_Faculty_of_Architecture_of_Politechnika_Wroc%C5%82awska_(Poland,_February_2013).jpg"
+  }
+];
+const photoByPage = {"Explore":0,"Campus map":2,"Library & seats":0,"Cafeterias":1,"My bookings":2,"Feedback":1};
+function campusPhoto() { return campusPhotos[photoByPage[page]]; }
+function photoStyle() { return `--campus-photo: url('${campusPhoto().image}')`; }
+function photoCredit() {
+  const photo = campusPhoto();
+  return `<small class="photo-credit">${photo.place} · <a href="${photo.source}">${photo.author}</a> · <a href="${photo.terms}">${photo.license}</a> · cropped to fit</small>`;
+}
+function campusPhotoBanner() {
+  return page === "Explore" ? "" : `<div class="campus-photo-banner" style="${photoStyle()}">${photoCredit()}</div>`;
+}
+
+function render(){$('#nav').innerHTML=['Explore','Campus map','Library & seats','Cafeterias','My bookings','Feedback'].map(n=>`<button class="${n===page?'active':''}" onclick="go('${n}')">${n}${n==='My bookings'?' ('+bookings.filter(b=>b.status!=='Completed').length+')':''}</button>`).join('');$('#main').innerHTML='<div class="notice"><strong>Class prototype</strong> · Availability, reservations and feedback are simulated.</div>'+campusPhotoBanner()+({'Explore':explore,'Campus map':campus,'Library & seats':bookpage,'Cafeterias':dining,'My bookings':mybook,'Feedback':feedback}[page])()+'<details class="panel" style="margin-top:22px"><summary>Project references & limitations</summary><p class="links">'+link(refs.campus,'PWr campus map')+link(refs.library,'PWr library map')+link(refs.guide,'PWr digital guide')+link(refs.dining,'PWr dining directory')+link(refs.nchu,'NCHU reservation reference')+'</p><small>Locations use public university information; capacities, example study room, seat layouts and occupancy are fictional. Map directory is schematic. Data is session-only. No real authentication, QR scanning, reservation or live campus integration.</small></details>'}
 render();
