@@ -217,7 +217,7 @@ body::before {
   z-index: -1;
   background:
     linear-gradient(180deg, #f7ead71c 0%, #efdab418 48%, #56392632 100%),
-    url("https://upload.wikimedia.org/wikipedia/commons/a/ab/Colours_of_Rynek_-_Wroc%C5%82aw_PL.jpg") center 52% / cover no-repeat,
+    url("https://upload.wikimedia.org/wikipedia/commons/6/68/Wroclaw_Ratusz.jpg") center 52% / cover no-repeat,
     #e4d1be;
 }
 header {
@@ -273,7 +273,7 @@ footer {
 
 /* Give the desktop margins and the open grid cells a visible city view. */
 body {
-  --rynek-photo: url("https://upload.wikimedia.org/wikipedia/commons/a/ab/Colours_of_Rynek_-_Wroc%C5%82aw_PL.jpg");
+  --rynek-photo: url("https://upload.wikimedia.org/wikipedia/commons/6/68/Wroclaw_Ratusz.jpg");
   background: linear-gradient(135deg, #bd8364, #efd0a6 50%, #98634f);
 }
 body::before {
