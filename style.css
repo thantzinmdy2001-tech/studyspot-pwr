@@ -134,3 +134,46 @@ main { padding-top: 16px; }
   .hero-art { inset-inline-start: 62%; opacity: .55; }
   .availability { justify-self: start; }
 }
+
+
+/* Illustrated room preview */
+body { background: #f4f6f9; }
+header { background: #fff; }
+.explore-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(21px, 4vw, 46px);
+  background: linear-gradient(125deg, #152a46, #244c63);
+  align-items: center;
+}
+.explore-hero .campus-label { color: #d7e6f1; }
+.explore-hero h1 { font-size: clamp(40px, 6vw, 72px); }
+.explore-hero .hero-copy > p:last-of-type { color: #e6edf4; max-width: 36ch; }
+.availability {
+  margin-top: 20px; width: fit-content; background: #ffffff0c; border-color: #ffffff57;
+}
+.availability dd { font-size: 29px; }
+.availability dt { color: #e6edf4; }
+.room-preview { min-width: 0; background: #fff; color: #172d43; border-radius: 11px; padding: clamp(12px, 2.4vw, 25px); }
+.room-heading, .room-footer, .room-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.room-heading, .room-footer { justify-content: space-between; }
+.room-heading h2 { margin: 0; font-size: clamp(17px, 2vw, 24px); line-height: 1.15; }
+.room-heading p { color: #4a5c6d; font-size: 13px; margin-top: 4px; }
+.room-count { padding: 4px 8px; background: #e2f2e6; color: #165235; font-weight: 700; border-radius: 5px; }
+.preview-plan {
+  background: repeating-linear-gradient(0deg, #e6edf3 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, #e6edf3 0 1px, #f5f8fb 1px 12px);
+  border: 1px solid #dce5ee; border-radius: 8px; padding: clamp(12px, 3vw, 25px); margin: 12px 0;
+}
+.preview-seats { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(3px, .75vw, 8px); }
+.preview-seat { aspect-ratio: 1.25; border: 1px solid #79a78e; background: #c6e7d1; border-radius: 4px; }
+.preview-seat:nth-child(8n+4) { margin-right: 3px; }
+.preview-seat.taken { border-color: #b9c6d3; background: #dce5ef; }
+.room-legend { gap: 8px; color: #3e5264; font-size: 12px; }
+.room-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 4px; background: #c6e7d1; border: 1px solid #79a78e; border-radius: 2px; }
+.room-legend span + span::before { background: #dce5ef; border-color: #b9c6d3; }
+.room-footer button { padding: 7px 9px; font-size: 13px; }
+@media (max-width: 720px) {
+  .explore-hero { grid-template-columns: 1fr; }
+  .availability { margin-top: 14px; }
+}
