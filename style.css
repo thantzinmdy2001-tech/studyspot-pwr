@@ -66,3 +66,71 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .directory-toolbar { align-items: stretch; flex-direction: column; }
 }
 @media (max-width: 540px) { .explore-directory .grid { grid-template-columns: 1fr; } }
+
+
+/* Editorial campus guide */
+:root {
+  --ink: #192b27; --muted: #50635b; --green: #155445; --pale: #e6efe6;
+  --line: #d9e1d7; --white: #fff; --paper: #f6f5ef;
+}
+body { background: var(--paper); color: var(--ink); }
+.top, main { max-width: 1220px; }
+.top { padding-block: 17px; }
+header { background: var(--paper); }
+.brand { font-size: 25px; letter-spacing: -1.4px; }
+nav button { border-radius: 6px; }
+nav button.active { color: #163d32; background: #e1eadd; }
+main { padding-top: 16px; }
+.notice { background: transparent; border: 0; border-radius: 0; padding: 2px 0; font-size: 12px; margin-bottom: 12px; }
+.explore-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  padding: clamp(24px,5vw,64px); gap: 18px; border-radius: 18px;
+  background: #15352e;
+}
+.hero-copy { position: relative; z-index: 1; }
+.explore-hero .campus-label { color: #d6e5cb; letter-spacing: .07em; font-size: 12px; }
+.explore-hero h1 {
+  color: #fffdf5; font-family: Georgia, serif; font-weight: 400;
+  font-size: clamp(46px, 7vw, 86px); letter-spacing: -.065em;
+  line-height: .97; margin: 16px 0; max-width: 8ch; text-wrap: balance;
+}
+.explore-hero .hero-copy > p:last-of-type { color: #e0ebe2; max-width: 31ch; }
+.hero-art { position: absolute; inset: 0 0 0 56%; overflow: hidden; z-index: -1; pointer-events: none; }
+.hero-art::before, .hero-art::after {
+  content: ""; position: absolute; width: 62%; height: 120%; bottom: -30%;
+  border-radius: 52% 52% 0 0 / 28% 28% 0 0; transform: rotate(22deg);
+}
+.hero-art::before {
+  right: 30%; background: repeating-linear-gradient(90deg,#5f8e79 0 2px,#608e7900 2px 12px), #254b40;
+  border: 1px solid #759c87;
+}
+.hero-art::after {
+  right: -9%; background: repeating-linear-gradient(90deg,#f1db9b 0 2px,#f1db9b00 2px 13px), #c28b50;
+  border: 1px solid #f3dca4;
+}
+.availability {
+  z-index: 1; align-self: end; justify-self: end; width: min(100%, 272px);
+  background: #102d27; color: #fffdf5; border-color: #799084;
+}
+.availability dt { font-size: 12px; }
+.availability dd { font-family: Georgia, serif; font-size: clamp(26px, 4vw, 37px); font-weight: 400; }
+.directory-toolbar { border-radius: 10px; padding: 9px; }
+.directory-search input { background: #f8faf6; border-color: #d9e1d7; padding-block: 12px; }
+.directory-filters button { border-color: transparent; border-radius: 7px; }
+.directory-filters button:not(.active) { background: #f0f3ed; }
+.directory-heading { margin-top: 24px; }
+.directory-heading h2 { font-size: 26px; letter-spacing: -.04em; }
+.explore-directory .grid { gap: 14px; }
+.space { box-shadow: none; padding: 17px; border-radius: 11px; }
+.space h3 { margin-top: 11px; line-height: 1.25; letter-spacing: -.025em; }
+.space .tag { letter-spacing: .09em; }
+.space .meter { height: 5px; }
+.space > .row:last-child { padding-top: 10px; margin-top: auto !important; }
+.space button { border-radius: 7px; font-size: 13px; padding: 8px 11px; }
+.panel, dialog { border-radius: 11px; }
+@media (max-width: 650px) {
+  .explore-hero { grid-template-columns: 1fr; gap: 18px; }
+  .hero-art { inset-inline-start: 62%; opacity: .55; }
+  .availability { justify-self: start; }
+}
