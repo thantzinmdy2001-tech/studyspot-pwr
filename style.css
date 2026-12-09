@@ -292,3 +292,26 @@ body::before {
 @media (min-width: 851px) {
   #results:has(> .space:nth-child(7):last-child)::after { grid-column: span 2; }
 }
+
+
+/* A quiet canvas with one Old Town photograph. */
+body { background: #f4eee5; }
+body::before { content: none; }
+header, footer { background: #fffaf3; }
+.photo-hero {
+  background: linear-gradient(115deg, #15344a, #21504e);
+}
+.campus-photo-banner, .photo-hero .photo-credit { display: none; }
+#main > .notice { background: #f0e2cf; }
+.directory-heading { background: transparent; padding-inline: 0; }
+@media (min-width: 541px) {
+  #results:has(> .space:nth-child(7):last-child)::after {
+    min-height: 180px;
+    border: 1px solid #dccbbb;
+    background: var(--rynek-photo) center / contain no-repeat, #dfcbb9;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
