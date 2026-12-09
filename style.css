@@ -202,3 +202,58 @@ header { background: #fff; }
 @media (max-width: 720px) {
   .photo-hero { background-image: linear-gradient(100deg,#10263bed,#10263b9c), var(--campus-photo); }
 }
+
+
+/* Wrocław city backdrop */
+body {
+  min-height: 100vh;
+  background: #e4d1be;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #f7ead755 0%, #efdab446 48%, #56392655 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/a/ab/Colours_of_Rynek_-_Wroc%C5%82aw_PL.jpg") center 52% / cover no-repeat,
+    #e4d1be;
+}
+header {
+  background: #fff9ef;
+  border-bottom: 3px solid #972b3c;
+}
+.brand { display: flex; align-items: center; gap: 9px; }
+.school-label {
+  display: inline-block;
+  border-left: 1px solid #cbb8ae;
+  padding: 2px 0 2px 9px;
+  color: #7e2435;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+main {
+  width: min(calc(100% - 32px), 1220px);
+  margin: 18px auto;
+  background: #fff9f0ed;
+  border: 1px solid #fff9f0;
+  border-radius: 18px;
+  box-shadow: 0 12px 44px #32232026;
+}
+.notice { color: #542b22; }
+.directory-toolbar, .space, .panel { border-color: #e4d5c7; }
+.space .tag { color: #783746; }
+footer {
+  background: #fff9f0;
+  color: #534039;
+  padding: 13px 16px;
+}
+.city-credit { display: block; margin-top: 4px; }
+.city-credit a { color: #713345; }
+@media (max-width: 540px) {
+  main { width: calc(100% - 16px); margin-block: 9px; border-radius: 11px; }
+  body::before { background-position: center, 60% 50%, center; }
+}
