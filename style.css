@@ -269,3 +269,26 @@ footer {
 #main > h1, #main > h2 { margin-block: 12px; }
 #main > .grid > p, #results > p { background: #fff9f0; border-radius: 9px; padding: 12px; }
 .space { box-shadow: 0 3px 14px #32232024; }
+
+
+/* Give the desktop margins and the open grid cells a visible city view. */
+body {
+  --rynek-photo: url("https://upload.wikimedia.org/wikipedia/commons/a/ab/Colours_of_Rynek_-_Wroc%C5%82aw_PL.jpg");
+  background: linear-gradient(135deg, #bd8364, #efd0a6 50%, #98634f);
+}
+body::before {
+  background: linear-gradient(#36282026, #36282040), var(--rynek-photo) center / cover no-repeat;
+}
+@media (min-width: 541px) {
+  #results:has(> .space:nth-child(7):last-child)::after {
+    content: "";
+    min-height: 185px;
+    border: 1px solid #fff7e8;
+    border-radius: 11px;
+    background: linear-gradient(90deg, #3d2b2316, transparent), var(--rynek-photo) center 61% / cover no-repeat, #b77e5b;
+    box-shadow: 0 3px 14px #32232024;
+  }
+}
+@media (min-width: 851px) {
+  #results:has(> .space:nth-child(7):last-child)::after { grid-column: span 2; }
+}
