@@ -27,7 +27,7 @@ function explore() {
     `<button type="button" aria-pressed="${filter === type}" class="${filter === type ? "active" : ""}" onclick="filter=\'${type}\';render()">${type}</button>`
   ).join("");
   return `<section class="hero explore-hero" aria-labelledby="explore-title">
-    <div class="hero-copy"><p class="campus-label">Wrocław University of Science and Technology</p>
+    <div class="hero-art" aria-hidden="true"></div><div class="hero-copy"><p class="campus-label">Wrocław University of Science and Technology</p>
       <h1 id="explore-title">Find a study space</h1>
       <p>Search campus libraries, study rooms and cafeterias.</p>
     </div>
