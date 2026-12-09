@@ -20,6 +20,21 @@ function updateResults() {
   $('#results').innerHTML = results.map(card).join('') || '<p>No matching locations.</p>';
   $('#result-count').textContent = results.length;
 }
+function readingRoomPreview() {
+  const room = places.find(place => place.id === "reading");
+  const available = free(room);
+  const cells = Array.from({length: room.cap}, (_, index) =>
+    `<span class="preview-seat${index < room.cap - available ? " taken" : ""}"></span>`
+  ).join("");
+  return `<article class="room-preview">
+    <div class="room-heading"><div><h2>${room.name}</h2><p>${room.building} · ${room.where}</p></div>
+      <span class="room-count">${available} free</span></div>
+    <div class="preview-plan" aria-hidden="true"><div class="preview-seats">${cells}</div></div>
+    <div class="room-footer"><div class="room-legend"><span>Free</span><span>Occupied</span></div>
+      <button class="primary" type="button" onclick="choose('reading')">View seat plan</button></div>
+  </article>`;
+}
+
 function explore() {
   const studySeats = places.filter(place => place.book).reduce((total, place) => total + free(place), 0);
   const diningSeats = places.filter(place => !place.book).reduce((total, place) => total + free(place), 0);
@@ -27,12 +42,12 @@ function explore() {
     `<button type="button" aria-pressed="${filter === type}" class="${filter === type ? "active" : ""}" onclick="filter=\'${type}\';render()">${type}</button>`
   ).join("");
   return `<section class="hero explore-hero" aria-labelledby="explore-title">
-    <div class="hero-art" aria-hidden="true"></div><div class="hero-copy"><p class="campus-label">Wrocław University of Science and Technology</p>
+    <div class="hero-copy"><p class="campus-label">Wrocław Tech · Campus services</p>
       <h1 id="explore-title">Find a study space</h1>
-      <p>Search campus libraries, study rooms and cafeterias.</p>
-    </div>
+      <p>Search libraries, study rooms and cafeterias, or open a seat plan to see what’s free.</p>
     <dl class="availability"><div><dt>Free study seats</dt><dd>${studySeats}</dd></div>
-      <div><dt>Free dining seats</dt><dd>${diningSeats}</dd></div></dl>
+      <div><dt>Free dining seats</dt><dd>${diningSeats}</dd></div></dl></div>
+    ${readingRoomPreview()}
   </section>
   <section class="explore-directory" aria-labelledby="directory-title">
     <div class="directory-toolbar">
